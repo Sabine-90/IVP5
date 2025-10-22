@@ -1,0 +1,140 @@
+/* 🌄 Achtergrondafbeeldingen per pagina */
+body.ivp5 {
+  background-image: url('https://images6.alphacoders.com/134/thumb-1920-1349907.jpeg');
+}
+
+body.kerst {
+  background-image: url('https://frankrijk.nl/app/uploads/2022/12/Weihachten-Kerst-Depositphotos_132497832_S.jpg');
+}
+
+body.carnaval {
+  background-image: url('https://images.bndestem.nl/YjlkNmFlZmYzMzM5NzdlNjM2ZWMvZGlvLzI0MDUzODM5NC9maWxsLzEyMDAvNjMw/de-grote-optocht-in-breda');
+}
+
+body {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: white;
+  height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  text-shadow: 1px 1px 2px #000;
+}
+
+/* 🎉 Confetti */
+.confetti {
+  animation: confetti-fall linear forwards;
+  border-radius: 50%;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  z-index: 9999;
+}
+
+/* 🦶 Voetnoot */
+.footnote {
+  color: #ddd;
+  font-size: 0.8rem;
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+/* 🎭 Emoji container (alleen voor carnaval) */
+.emoji-container {
+  animation: hossen 4s ease-in-out infinite;
+  bottom: 10px;
+  display: flex;
+  font-size: 2rem;
+  gap: 1rem;
+  justify-content: center;
+  pointer-events: none;
+  position: fixed;
+  width: 100%;
+  z-index: 10;
+}
+
+/* 📝 Typografie */
+h1 {
+  font-size: clamp(1.5rem, 5vw, 3rem);
+}
+
+p {
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+/* 🧪 Labicon (zwevend icoon?) */
+.labicon {
+  font-size: 1.8rem;
+  pointer-events: none;
+  position: fixed;
+  transition: transform 0.05s linear;
+  user-select: none;
+  z-index: 9999;
+}
+
+/* ❄️ Sneeuwvlokjes */
+.snowflake {
+  animation: fall linear infinite;
+  color: white;
+  pointer-events: none;
+  position: fixed;
+  top: -10px;
+  z-index: 9999;
+}
+
+/* 🎵 Spotify iframe */
+.spotify-embed {
+  border: none;
+  border-radius: 12px;
+  height: 152px;
+  max-width: 100%;
+  width: 100%;
+}
+
+/* 🎁 Gedeelde containerstijl */
+.container {
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 15px;
+  margin: 2rem auto;
+  max-width: 800px;
+  padding: 2rem;
+}
+
+/* 📱 Responsive tweaks */
+@media (max-width: 576px) {
+  .container {
+    padding: 1rem;
+  }
+}
+
+/* 📽️ Keyframes */
+@keyframes confetti-fall {
+  to {
+    opacity: 0;
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+
+@keyframes fall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+
+@keyframes hossen {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-60px);
+  }
+  75% {
+    transform: translateX(60px);
+  }
+}

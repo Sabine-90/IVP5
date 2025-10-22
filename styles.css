@@ -1,0 +1,74 @@
+/* Achtergrond en basisstijl */
+body {
+    background-image: url('https://www.elysia-bioscience.com/wp-content/uploads/2020/08/culture-cellulaire-scaled.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+    text-shadow: 1px 1px 2px #000;
+    height: 100vh;
+    overflow-x: hidden;
+    margin: 0;
+}
+
+/* Beperk de breedte van de accordion */
+.accordion-container {
+    width: 500px;
+}
+
+/* Achtergrond wit en zwarte tekst in de uitgeklapte accordion delen */
+.accordion-body {
+    background-color: white;
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+    color: black;
+    font-weight: normal;
+    text-shadow: none;
+}
+
+/* Center de tekst in de accordion knoppen */
+.accordion-button {
+    justify-content: center;
+    text-align: center;
+}
+
+/* Accordion centraal en wat lager op de pagina */
+.center-accordion {
+    display: flex;
+    justify-content: center;
+    margin-top: 100px;
+}
+
+/* Voetnoot stijl (indien nodig in de toekomst) */
+.footnote {
+    font-size: 0.8rem;
+    color: #ddd;
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+
+/* Specifieke stijl voor "Hallo, IVP5-fan" */
+.hallo-tekst {
+    font-size: clamp(2rem, 6vw, 4rem);
+    margin-top: 3rem;
+    color: white;
+    text-shadow: 1px 1px 3px #000;
+}
+
+/* Center h1 en paragrafen */
+h1, p {
+    text-align: center;
+}
+
+/* Responsief voor mobiele apparaten */
+@media (max-width: 576px) {
+    .accordion-container {
+        width: 90%;
+    }
+
+    .hallo-tekst {
+        font-size: clamp(1.5rem, 8vw, 3rem);
+        margin-top: 2rem;
+    }
+}

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>IVP5-pagina</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap & gedeelde stijl -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="styles-feest.css" rel="stylesheet">
+</head>
+<body class="ivp5">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">Home</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Navigatie wisselen">
+        <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="ivp5.html">IVP5</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="kerst.html">Kerst</a>
+            </li>
+            <li class="nav-item">
+            <a class="nav-link" href="carnaval.html">Carnaval</a>
+            </li>
+        </ul>
+        </div>
+    </div>
+    </nav>
+
+  <main class="container text-center">
+    <h1>🧪 Welkom op de 🔬</h1>
+    <h1>IVP5-pagina</h1>
+    <p>Geniet van IVP5 met deze leuke playlist.</p>
+
+    <div class="mt-4">
+        <iframe class="spotify-embed"
+        src="https://open.spotify.com/embed/playlist/7n34OXhYkFLcRnfOq2lfyP?utm_source=generator&theme=0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+      <div class="footnote">
+        * Voor de volledige playlist-ervaring, log in op Spotify.
+      </div>
+    </div>
+  </main>
+
+  <!-- 🔬 Labvlokjes -->
+<script>
+  const labIcons = ['🧪', '🔬', '🧬', '⚗️', '🥼', '🧫'];
+
+  function createLabIcon() {
+    const icon = document.createElement('div');
+    icon.classList.add('labicon');
+    icon.textContent = labIcons[Math.floor(Math.random() * labIcons.length)];
+
+    // Startpositie
+    icon.style.top = Math.random() * 100 + 'vh';
+    icon.style.left = Math.random() * 100 + 'vw';
+
+    // Willekeurige richting
+    const xMove = (Math.random() - 0.5) * 2; // -1 tot 1
+    const yMove = (Math.random() - 0.5) * 2;
+    const rotationSpeed = (Math.random() * 2 - 1) * 5; // -5 tot 5 graden per tick
+
+    let posX = parseFloat(icon.style.left);
+    let posY = parseFloat(icon.style.top);
+    let rotation = 0;
+
+    document.body.appendChild(icon);
+
+    const moveInterval = setInterval(() => {
+      posX += xMove;
+      posY += yMove;
+      rotation += rotationSpeed;
+
+      if (posX < -5 || posX > 105 || posY < -5 || posY > 105) {
+        clearInterval(moveInterval);
+        icon.remove();
+        return;
+      }
+
+      icon.style.left = posX + 'vw';
+      icon.style.top = posY + 'vh';
+      icon.style.transform = `rotate(${rotation}deg)`;
+    }, 50);
+
+    setTimeout(() => {
+      clearInterval(moveInterval);
+      icon.remove();
+    }, 10000);
+  }
+
+  // Elke 300 ms een nieuw labicoon
+  setInterval(createLabIcon, 300);
+</script>
+
+  <!-- ✅ Bootstrap JavaScript toevoegen -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
